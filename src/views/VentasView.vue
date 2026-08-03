@@ -165,6 +165,7 @@ function severidadStock(p: Producto): 'danger' | 'warn' | 'success' {
             <Button
               label="Registrar venta"
               icon="pi pi-check"
+              title="Registrar la transacción de venta y actualizar existencias del inventario"
               class="w-full"
               :disabled="!formularioValido"
               @click="onRegistrar"
