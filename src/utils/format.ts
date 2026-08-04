@@ -18,10 +18,15 @@ export function formatearNumero(valor: number): string {
   return new Intl.NumberFormat('es-DO').format(valor)
 }
 
-/** Formatea una hora corta (HH:mm) para el historial de ventas. */
-export function formatearHora(fecha: Date): string {
+/** Formatea una fecha corta (DD/MM/YYYY HH:mm). */
+export function formatDate(fecha: string | Date): string {
+  if (!fecha) return '-'
+  const d = typeof fecha === 'string' ? new Date(fecha) : fecha
   return new Intl.DateTimeFormat('es-DO', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-  }).format(fecha)
+  }).format(d)
 }

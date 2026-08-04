@@ -44,7 +44,7 @@ async function handleLogin() {
         tipoContextoSeleccionado.value = 'plataforma'
       } else if (resultado.contextos.empresas?.length) {
         tipoContextoSeleccionado.value = 'empresa'
-        empresaIdSeleccionada.value = resultado.contextos.empresas[0].id
+        empresaIdSeleccionada.value = resultado.contextos.empresas[0].empresaId
       }
       mostrarModalContexto.value = true
     } else if (resultado.debeCambiarPassword || authStore.user.value?.debeCambiarPassword) {
@@ -205,16 +205,16 @@ async function confirmarContexto() {
           <!-- Opciones Empresas -->
           <div
             v-for="emp in contextos?.empresas"
-            :key="emp.id"
+            :key="emp.empresaId"
             class="p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between"
             :class="
-              tipoContextoSeleccionado === 'empresa' && empresaIdSeleccionada === emp.id
+              tipoContextoSeleccionado === 'empresa' && empresaIdSeleccionada === emp.empresaId
                 ? 'border-teal-500 bg-teal-500/10 text-white'
                 : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 text-slate-300'
             "
             @click="
               tipoContextoSeleccionado = 'empresa';
-              empresaIdSeleccionada = emp.id;
+              empresaIdSeleccionada = emp.empresaId;
             "
           >
             <div class="flex items-center gap-3">
@@ -225,7 +225,7 @@ async function confirmarContexto() {
               </div>
             </div>
             <i
-              v-if="tipoContextoSeleccionado === 'empresa' && empresaIdSeleccionada === emp.id"
+              v-if="tipoContextoSeleccionado === 'empresa' && empresaIdSeleccionada === emp.empresaId"
               class="pi pi-check-circle text-teal-400 text-lg"
             />
           </div>

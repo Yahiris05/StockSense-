@@ -8,3 +8,4 @@ node_modules/.tmp
 *.tsbuildinfo
 .vscode/*
 !.vscode/extensions.json
+miscelanous/

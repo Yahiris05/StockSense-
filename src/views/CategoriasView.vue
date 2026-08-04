@@ -1,0 +1,178 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { useToast } from 'primevue/usetoast'
+import DataTable, { type DataTablePageEvent } from 'primevue/datatable'
+import Column from 'primevue/column'
+import Button from 'primevue/button'
+import InputText from 'primevue/inputtext'
+import Textarea from 'primevue/textarea'
+import Dialog from 'primevue/dialog'
+import Tag from 'primevue/tag'
+import { categoryService } from '@/services/categoryService'
+import type { CategoryDto, CreateCategoryRequestDto, UpdateCategoryRequestDto } from '@/types'
+
+const toast = useToast()
+
+const categorias = ref<CategoryDto[]>([])
+const loading = ref(false)
+const totalRecords = ref(0)
+const query = ref({
+  page: 1,
+  pageSize: 10,
+  search: '',
+})
+
+const dialogVisible = ref(false)
+const dialogLoading = ref(false)
+const isEdit = ref(false)
+const currentId = ref<string>('')
+const formData = ref({
+  codigo: '',
+  nombre: '',
+  descripcion: ''
+})
+
+const loadData = async () => {
+  loading.value = true
+  try {
+    const res = await categoryService.getPaged(query.value)
+    categorias.value = res.items
+    totalRecords.value = res.totalItems
+  } catch (err: any) {
+    toast.add({ severity: 'error', summary: 'Error', detail: 'No se pudieron cargar las categorías', life: 3000 })
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  loadData()
+})
+
+const onPage = (event: DataTablePageEvent) => {
+  query.value.page = event.page + 1
+  query.value.pageSize = event.rows
+  loadData()
+}
+
+const openNew = () => {
+  isEdit.value = false
+  formData.value = { codigo: '', nombre: '', descripcion: '' }
+  dialogVisible.value = true
+}
+
+const openEdit = (data: CategoryDto) => {
+  isEdit.value = true
+  currentId.value = data.id
+  formData.value = {
+    codigo: data.codigo,
+    nombre: data.nombre,
+    descripcion: data.descripcion || ''
+  }
+  dialogVisible.value = true
+}
+
+const save = async () => {
+  dialogLoading.value = true
+  try {
+    if (isEdit.value) {
+      await categoryService.update(currentId.value, formData.value as UpdateCategoryRequestDto)
+      toast.add({ severity: 'success', summary: 'Éxito', detail: 'Categoría actualizada', life: 3000 })
+    } else {
+      await categoryService.create(formData.value as CreateCategoryRequestDto)
+      toast.add({ severity: 'success', summary: 'Éxito', detail: 'Categoría creada', life: 3000 })
+    }
+    dialogVisible.value = false
+    loadData()
+  } catch (err: any) {
+    toast.add({ severity: 'error', summary: 'Error', detail: 'No se pudo guardar la categoría', life: 3000 })
+  } finally {
+    dialogLoading.value = false
+  }
+}
+
+const toggleStatus = async (data: CategoryDto) => {
+  try {
+    await categoryService.changeStatus(data.id, { activo: !data.activo })
+    toast.add({ severity: 'success', summary: 'Éxito', detail: 'Estado cambiado', life: 3000 })
+    loadData()
+  } catch (err: any) {
+    toast.add({ severity: 'error', summary: 'Error', detail: 'No se pudo cambiar el estado', life: 3000 })
+  }
+}
+</script>
+
+<template>
+  <div class="space-y-6">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Categorías</h1>
+        <p class="text-xs text-slate-500">Administra las categorías de productos</p>
+      </div>
+      <Button label="Nueva Categoría" icon="pi pi-plus" class="!bg-emerald-600 hover:!bg-emerald-700 !border-none" @click="openNew" />
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div class="flex gap-3 mb-4">
+        <div class="p-inputgroup flex-1">
+          <span class="p-inputgroup-addon bg-slate-100 border-slate-300">
+            <i class="pi pi-search text-slate-400" />
+          </span>
+          <InputText v-model="query.search" placeholder="Buscar..." class="text-sm" @keyup.enter="loadData" />
+        </div>
+        <Button icon="pi pi-search" @click="loadData" />
+      </div>
+
+      <DataTable
+        :value="categorias"
+        :loading="loading"
+        lazy
+        paginator
+        :rows="query.pageSize"
+        :totalRecords="totalRecords"
+        @page="onPage"
+        class="p-datatable-sm"
+        responsiveLayout="scroll"
+      >
+        <template #empty>No se encontraron categorías.</template>
+        <Column field="codigo" header="Código"></Column>
+        <Column field="nombre" header="Nombre"></Column>
+        <Column field="descripcion" header="Descripción"></Column>
+        <Column header="Estado">
+          <template #body="{ data }">
+            <Tag :value="data.isActiva ? 'Activa' : 'Inactiva'" :severity="data.isActiva ? 'success' : 'danger'" />
+          </template>
+        </Column>
+        <Column header="Acciones">
+          <template #body="{ data }">
+            <div class="flex items-center gap-2">
+              <Button icon="pi pi-pencil" severity="secondary" text rounded @click="openEdit(data)" />
+              <Button :icon="data.isActiva ? 'pi pi-ban' : 'pi pi-check'" :severity="data.isActiva ? 'danger' : 'success'" text rounded @click="toggleStatus(data)" />
+            </div>
+          </template>
+        </Column>
+      </DataTable>
+    </div>
+
+    <Dialog v-model:visible="dialogVisible" :header="isEdit ? 'Editar Categoría' : 'Nueva Categoría'" modal class="w-full max-w-md">
+      <div class="space-y-4 py-2">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Código</label>
+          <InputText v-model="formData.codigo" class="w-full" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Nombre</label>
+          <InputText v-model="formData.nombre" class="w-full" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Descripción</label>
+          <Textarea v-model="formData.descripcion" rows="3" class="w-full" />
+        </div>
+      </div>
+      <template #footer>
+        <Button label="Cancelar" severity="secondary" text @click="dialogVisible = false" />
+        <Button :label="isEdit ? 'Guardar' : 'Crear'" :loading="dialogLoading" class="!bg-emerald-600 !border-none" @click="save" />
+      </template>
+    </Dialog>
+  </div>
+</template>

@@ -31,7 +31,8 @@ export class EstrategiaPromedioLineal implements EstrategiaPrediccion {
     'Modelo conservador: proyecta la demanda usando el promedio mensual de ventas, sin ajustes de tendencia.'
 
   predecir(producto: Producto): ResultadoPrediccion {
-    const demandaPredicha = Math.round(producto.ventaMensualPromedio)
+    const ventaProm = producto.ventaMensualPromedio || 0
+    const demandaPredicha = Math.round(ventaProm)
     const cantidadRecomendada = Math.max(
       0,
       Math.round(demandaPredicha + producto.stockMinimo - producto.stock),
@@ -74,11 +75,12 @@ export class EstrategiaIASimulada implements EstrategiaPrediccion {
   }
 
   predecir(producto: Producto): ResultadoPrediccion {
+    const ventaProm = producto.ventaMensualPromedio || 0
     // Tendencia de crecimiento simulada: productos de alta rotacion
     // (mayor venta mensual) reciben un empuje adicional.
-    const factorTendencia = producto.ventaMensualPromedio >= 100 ? 1.15 : 1.07
+    const factorTendencia = ventaProm >= 100 ? 1.15 : 1.07
     const demandaPredicha = Math.round(
-      producto.ventaMensualPromedio * this.factorEstacional(producto) * factorTendencia,
+      ventaProm * this.factorEstacional(producto) * factorTendencia,
     )
 
     // Colchon de seguridad del 15% sobre la demanda proyectada.

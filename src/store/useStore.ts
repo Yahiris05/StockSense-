@@ -31,7 +31,7 @@ const ventas = ref<Venta[]>(crearHistorialVacio())
 const alertas = ref<Alerta[]>([])
 
 /** Unidades vendidas hoy por producto (alimenta el grafico del Dashboard). */
-const unidadesVendidasPorProducto = reactive<Record<number, number>>({})
+const unidadesVendidasPorProducto = reactive<Record<string | number, number>>({})
 
 /** Estrategia de prediccion seleccionada actualmente. */
 const estrategiaActivaId = ref<string>(ESTRATEGIAS[0].id)
@@ -157,7 +157,8 @@ function sembrarVentasIniciales(): void {
   for (const semilla of VENTAS_SEMILLA) {
     const producto = productos.find((p) => p.id === semilla.productoId)
     if (!producto) continue
-    registrarVenta(producto.id, semilla.cantidad, producto.precio)
+    const pid = typeof producto.id === 'string' ? parseInt(producto.id, 10) || 0 : producto.id
+    registrarVenta(pid, semilla.cantidad, producto.precio)
   }
 }
 

@@ -16,38 +16,91 @@ interface ItemMenu {
   icono: string
   badge?: 'stockBajo'
   soloPlataforma?: boolean
+  soloEmpresa?: boolean
 }
 
 interface GrupoMenu {
   titulo: string
+  soloPlataforma?: boolean
+  soloEmpresa?: boolean
   items: ItemMenu[]
 }
 
 const gruposMenu: GrupoMenu[] = [
   {
-    titulo: 'Módulos Comerciales',
+    titulo: 'Principal',
     items: [
       { nombre: 'Dashboard General', ruta: '/', icono: 'pi-chart-line' },
-      { nombre: 'Catálogo & Inventario', ruta: '/productos', icono: 'pi-box' },
+    ],
+  },
+  {
+    titulo: 'Catálogos Base',
+    soloEmpresa: true,
+    items: [
+      { nombre: 'Productos', ruta: '/productos', icono: 'pi-box' },
+      { nombre: 'Categorías', ruta: '/categorias', icono: 'pi-tags' },
+      { nombre: 'Unidades de Medida', ruta: '/unidades-medida', icono: 'pi-calculator' },
+      { nombre: 'Proveedores', ruta: '/proveedores', icono: 'pi-truck' },
+      { nombre: 'Almacenes', ruta: '/almacenes', icono: 'pi-home' },
+    ],
+  },
+  {
+    titulo: 'Operaciones Comerciales',
+    soloEmpresa: true,
+    items: [
+      { nombre: 'Stock e Inventario', ruta: '/inventario', icono: 'pi-database' },
       { nombre: 'Registro de Ventas', ruta: '/ventas', icono: 'pi-shopping-cart' },
+      { nombre: 'Gestión de Compras', ruta: '/compras', icono: 'pi-shopping-bag' },
+      { nombre: 'Transferencias', ruta: '/transferencias', icono: 'pi-arrows-h' },
+      { nombre: 'Devoluciones', ruta: '/devoluciones', icono: 'pi-undo' },
+    ],
+  },
+  {
+    titulo: 'Inteligencia de Negocio',
+    soloEmpresa: true,
+    items: [
       { nombre: 'Predicciones & Compras', ruta: '/predicciones', icono: 'pi-sparkles', badge: 'stockBajo' },
+      { nombre: 'Asistente IA', ruta: '/asistente-ia', icono: 'pi-comments' },
+      { nombre: 'Alertas del Sistema', ruta: '/alertas', icono: 'pi-bell' },
+      { nombre: 'Notificaciones', ruta: '/notificaciones', icono: 'pi-inbox' },
+      { nombre: 'Importaciones CSV', ruta: '/importaciones', icono: 'pi-upload' },
+    ],
+  },
+  {
+    titulo: 'Administración Empresa',
+    soloEmpresa: true,
+    items: [
+      { nombre: 'Usuarios & Personal', ruta: '/usuarios-empresa', icono: 'pi-users' },
+      { nombre: 'Roles & Permisos', ruta: '/roles-empresa', icono: 'pi-shield' },
+      { nombre: 'Configuración Empresa', ruta: '/configuracion', icono: 'pi-cog' },
     ],
   },
   {
     titulo: 'Administración Plataforma',
+    soloPlataforma: true,
     items: [
       { nombre: 'Empresas Registradas', ruta: '/empresas', icono: 'pi-building', soloPlataforma: true },
       { nombre: 'Usuarios Plataforma', ruta: '/usuarios-plataforma', icono: 'pi-users', soloPlataforma: true },
+      { nombre: 'Tipos de Negocio', ruta: '/tipos-negocio', icono: 'pi-briefcase', soloPlataforma: true },
+      { nombre: 'Roles Plataforma', ruta: '/roles-plataforma', icono: 'pi-lock', soloPlataforma: true },
     ],
   },
   {
     titulo: 'Mi Cuenta',
-    items: [{ nombre: 'Perfil y Sesiones', ruta: '/perfil', icono: 'pi-user' }],
+    items: [
+      { nombre: 'Perfil y Sesiones', ruta: '/perfil', icono: 'pi-user' },
+    ],
   },
 ]
 
 function esActiva(ruta: string): boolean {
   return route.path === ruta
+}
+
+function mostrarGrupo(grupo: GrupoMenu): boolean {
+  if (grupo.soloPlataforma && !authStore.esModoPlataforma.value) return false
+  if (grupo.soloEmpresa && authStore.esModoPlataforma.value) return false
+  return true
 }
 </script>
 
@@ -74,35 +127,37 @@ function esActiva(ruta: string): boolean {
       </div>
     </div>
 
-    <!-- Navegacion -->
-    <nav class="flex-1 overflow-y-auto space-y-6 px-3 py-4">
-      <div v-for="(grupo, gIdx) in gruposMenu" :key="gIdx" class="space-y-1">
-        <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-          {{ grupo.titulo }}
-        </p>
-        <template v-for="item in grupo.items" :key="item.ruta">
-          <RouterLink
-            v-if="!item.soloPlataforma || authStore.esModoPlataforma.value"
-            :to="item.ruta"
-            class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-200"
-            :class="
-              esActiva(item.ruta)
-                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-            "
-            @click="emit('cerrar')"
-          >
-            <i :class="['pi', item.icono, 'text-base']" />
-            <span class="flex-1">{{ item.nombre }}</span>
-            <span
-              v-if="item.badge === 'stockBajo' && productosStockBajo.length"
-              class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1.5 text-[10px] font-bold text-white shadow-sm"
+    <!-- Navegación -->
+    <nav class="flex-1 overflow-y-auto space-y-5 px-3 py-4">
+      <template v-for="(grupo, gIdx) in gruposMenu" :key="gIdx">
+        <div v-if="mostrarGrupo(grupo)" class="space-y-1">
+          <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            {{ grupo.titulo }}
+          </p>
+          <template v-for="item in grupo.items" :key="item.ruta">
+            <RouterLink
+              v-if="(!item.soloPlataforma || authStore.esModoPlataforma.value) && (!item.soloEmpresa || !authStore.esModoPlataforma.value)"
+              :to="item.ruta"
+              class="group flex items-center gap-3 rounded-xl px-3 py-2 text-xs font-semibold transition-all duration-200"
+              :class="
+                esActiva(item.ruta)
+                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                  : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+              "
+              @click="emit('cerrar')"
             >
-              {{ productosStockBajo.length }}
-            </span>
-          </RouterLink>
-        </template>
-      </div>
+              <i :class="['pi', item.icono, 'text-sm']" />
+              <span class="flex-1 truncate">{{ item.nombre }}</span>
+              <span
+                v-if="item.badge === 'stockBajo' && productosStockBajo.length"
+                class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[9px] font-bold text-white shadow-sm"
+              >
+                {{ productosStockBajo.length }}
+              </span>
+            </RouterLink>
+          </template>
+        </div>
+      </template>
     </nav>
 
     <!-- Footer con Usuario Activo y Logout -->

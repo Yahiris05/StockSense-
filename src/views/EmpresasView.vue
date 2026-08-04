@@ -25,7 +25,7 @@ const empresaIdEdit = ref<string | null>(null)
 const nombreComercial = ref('')
 const nombreLegal = ref('')
 const rnc = ref('')
-const tipoNegocioId = ref<number | null>(null)
+const tipoNegocioId = ref<string>('')
 const telefono = ref('')
 const correoContacto = ref('')
 const direccion = ref('')
@@ -59,30 +59,30 @@ async function cargarTiposNegocio() {
     tiposNegocio.value = await companyService.getBusinessTypes()
   } catch (err: any) {
     tiposNegocio.value = [
-      { id: 1, codigo: 'MINIMARKET', nombre: 'Minimarket' },
-      { id: 2, codigo: 'SUPERMERCADO', nombre: 'Supermercado' },
-      { id: 3, codigo: 'FARMACIA', nombre: 'Farmacia' },
+      { id: '1', codigo: 'MINIMARKET', nombre: 'Minimarket' },
+      { id: '2', codigo: 'SUPERMERCADO', nombre: 'Supermercado' },
+      { id: '3', codigo: 'FARMACIA', nombre: 'Farmacia' },
     ]
   }
 }
 
 function esEmpresaActiva(emp: CompanyListItemDto): boolean {
-  return emp.estado === 2 || emp.estado === 'Activa' || emp.estado === '2' || emp.estaActiva === true
+  return emp.estado === 2
 }
 
 function obtenerEstadoLabel(estado: number | string): string {
-  if (estado === 2 || estado === 'Activa' || estado === '2') return 'Activa'
-  if (estado === 1 || estado === 'Pendiente' || estado === '1') return 'Pendiente'
-  if (estado === 3 || estado === 'Suspendida' || estado === '3') return 'Suspendida'
-  if (estado === 4 || estado === 'Inactiva' || estado === '4') return 'Inactiva'
+  if (estado === 2 || estado === '2') return 'Activa'
+  if (estado === 1 || estado === '1') return 'Pendiente'
+  if (estado === 3 || estado === '3') return 'Suspendida'
+  if (estado === 4 || estado === '4') return 'Inactiva'
   return 'Activa'
 }
 
 function obtenerEstadoSeverity(estado: number | string): 'success' | 'warn' | 'danger' | 'secondary' | 'info' {
-  if (estado === 2 || estado === 'Activa' || estado === '2') return 'success'
-  if (estado === 1 || estado === 'Pendiente' || estado === '1') return 'warn'
-  if (estado === 3 || estado === 'Suspendida' || estado === '3') return 'danger'
-  if (estado === 4 || estado === 'Inactiva' || estado === '4') return 'secondary'
+  if (estado === 2 || estado === '2') return 'success'
+  if (estado === 1 || estado === '1') return 'warn'
+  if (estado === 3 || estado === '3') return 'danger'
+  if (estado === 4 || estado === '4') return 'secondary'
   return 'info'
 }
 
@@ -92,7 +92,7 @@ function abrirNuevaEmpresa() {
   nombreComercial.value = ''
   nombreLegal.value = ''
   rnc.value = ''
-  tipoNegocioId.value = tiposNegocio.value[0]?.id || 1
+  tipoNegocioId.value = tiposNegocio.value[0]?.id || ''
   telefono.value = ''
   correoContacto.value = ''
   direccion.value = ''
@@ -107,15 +107,15 @@ async function abrirEditarEmpresa(emp: CompanyListItemDto) {
 
   try {
     const det = await companyService.getById(emp.id)
-    nombreLegal.value = det.nombreLegal
+    nombreLegal.value = det.razonSocial || ''
     nombreComercial.value = det.nombreComercial
-    rnc.value = det.rnc
+    rnc.value = det.rnc || ''
     tipoNegocioId.value = det.tipoNegocioId
     telefono.value = det.telefono || ''
-    correoContacto.value = det.correoContacto || ''
-    direccion.value = det.direccion || ''
+    correoContacto.value = det.correo || ''
+    direccion.value = det.municipio || ''
   } catch (err: any) {
-    nombreLegal.value = emp.nombreLegal || ''
+    nombreLegal.value = emp.razonSocial || ''
     nombreComercial.value = emp.nombreComercial
     rnc.value = emp.rnc || ''
   } finally {
@@ -136,24 +136,32 @@ async function guardarEmpresa() {
   try {
     if (esEdicion.value && empresaIdEdit.value) {
       await companyService.update(empresaIdEdit.value, {
-        nombreLegal: nombreLegal.value,
         nombreComercial: nombreComercial.value,
-        rnc: rnc.value,
+        correo: correoContacto.value || 'empresa@stocksense.com',
         tipoNegocioId: tipoNegocioId.value,
+        razonSocial: nombreLegal.value,
+        rnc: rnc.value,
         telefono: telefono.value,
-        correoContacto: correoContacto.value,
-        direccion: direccion.value,
+        pais: 'República Dominicana',
+        provincia: 'Distrito Nacional',
+        municipio: direccion.value || 'Santo Domingo',
+        moneda: 'DOP',
+        zonaHoraria: 'America/Santo_Domingo'
       })
       msgExito.value = 'Empresa actualizada exitosamente.'
     } else {
       await companyService.create({
-        nombreLegal: nombreLegal.value,
         nombreComercial: nombreComercial.value,
-        rnc: rnc.value,
+        correo: correoContacto.value || 'empresa@stocksense.com',
         tipoNegocioId: tipoNegocioId.value,
+        razonSocial: nombreLegal.value,
+        rnc: rnc.value,
         telefono: telefono.value,
-        correoContacto: correoContacto.value,
-        direccion: direccion.value,
+        pais: 'República Dominicana',
+        provincia: 'Distrito Nacional',
+        municipio: direccion.value || 'Santo Domingo',
+        moneda: 'DOP',
+        zonaHoraria: 'America/Santo_Domingo'
       })
       msgExito.value = 'Empresa creada exitosamente.'
     }
