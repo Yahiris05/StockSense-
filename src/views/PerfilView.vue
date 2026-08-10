@@ -154,26 +154,26 @@ async function confirmarVerificacionCorreo() {
 <template>
   <div class="space-y-6">
     <!-- Header del Perfil -->
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="rounded-lg border border-slate-700 bg-slate-800 p-6 shadow-lg shadow-black/30">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <div
-            class="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 text-white font-bold text-2xl shadow-lg"
+            class="flex h-16 w-16 items-center justify-center rounded-md bg-slate-900 text-[#c59b48] font-bold text-2xl shadow-lg border border-slate-700"
           >
             {{ usuarioActual?.nombreCompleto?.charAt(0) || 'U' }}
           </div>
           <div>
-            <h1 class="text-xl font-bold text-slate-900">
+            <h1 class="text-xl font-serif font-bold text-slate-50">
               {{ usuarioActual?.nombreCompleto || 'Usuario StockSense' }}
             </h1>
-            <p class="text-xs text-slate-500 font-mono mt-0.5">
+            <p class="text-xs text-slate-400 font-mono mt-0.5">
               @{{ usuarioActual?.nombreUsuario }} &bull; {{ usuarioActual?.correo }}
             </p>
             <div class="flex flex-wrap gap-2 mt-2">
               <Tag
                 :value="'Contexto: ' + (usuarioActual?.contexto || 'Desconocido')"
                 severity="info"
-                class="!text-xs"
+                class="!text-xs !bg-[#c59b48]/10 !text-[#c59b48] !border !border-[#c59b48]/30"
               />
               <Tag
                 v-for="r in usuarioActual?.roles"
@@ -198,15 +198,15 @@ async function confirmarVerificacionCorreo() {
     </div>
 
     <!-- Pestañas Personalizadas -->
-    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="rounded-lg border border-slate-700 bg-slate-800 shadow-lg shadow-black/30 overflow-hidden">
       <!-- Selector de Pestañas -->
-      <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 overflow-x-auto">
+      <div class="flex border-b border-slate-700 bg-slate-900/50 px-4 pt-2 overflow-x-auto">
         <button
           class="px-4 py-3 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap"
           :class="
             tabActiva === 'perfil'
-              ? 'border-emerald-600 text-emerald-700 bg-white rounded-t-lg'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'border-[#c59b48] text-[#c59b48] bg-slate-800 rounded-t-md font-semibold'
+              : 'border-transparent text-slate-400 hover:text-slate-200'
           "
           @click="tabActiva = 'perfil'"
         >
@@ -217,8 +217,8 @@ async function confirmarVerificacionCorreo() {
           class="px-4 py-3 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap"
           :class="
             tabActiva === 'password'
-              ? 'border-emerald-600 text-emerald-700 bg-white rounded-t-lg'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'border-[#c59b48] text-[#c59b48] bg-slate-800 rounded-t-md font-semibold'
+              : 'border-transparent text-slate-400 hover:text-slate-200'
           "
           @click="tabActiva = 'password'"
         >
@@ -229,8 +229,8 @@ async function confirmarVerificacionCorreo() {
           class="px-4 py-3 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap"
           :class="
             tabActiva === 'email'
-              ? 'border-emerald-600 text-emerald-700 bg-white rounded-t-lg'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'border-[#c59b48] text-[#c59b48] bg-slate-800 rounded-t-md font-semibold'
+              : 'border-transparent text-slate-400 hover:text-slate-200'
           "
           @click="tabActiva = 'email'"
         >
@@ -241,8 +241,8 @@ async function confirmarVerificacionCorreo() {
           class="px-4 py-3 text-xs font-semibold border-b-2 transition-colors flex items-center gap-2 whitespace-nowrap"
           :class="
             tabActiva === 'sesiones'
-              ? 'border-emerald-600 text-emerald-700 bg-white rounded-t-lg'
-              : 'border-transparent text-slate-500 hover:text-slate-800'
+              ? 'border-[#c59b48] text-[#c59b48] bg-slate-800 rounded-t-md font-semibold'
+              : 'border-transparent text-slate-400 hover:text-slate-200'
           "
           @click="tabActiva = 'sesiones'"
         >
@@ -255,32 +255,32 @@ async function confirmarVerificacionCorreo() {
         <!-- Tab 1: Información General -->
         <div v-if="tabActiva === 'perfil'" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-500 uppercase">Nombre Completo</label>
-            <InputText :value="usuarioActual?.nombreCompleto" readonly class="w-full bg-slate-50" />
+            <label class="text-xs font-semibold text-slate-400 uppercase font-sans">Nombre Completo</label>
+            <InputText :value="usuarioActual?.nombreCompleto" readonly class="w-full bg-slate-900 border-slate-700 text-white" />
           </div>
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-500 uppercase">Nombre de Usuario</label>
-            <InputText :value="usuarioActual?.nombreUsuario" readonly class="w-full bg-slate-50" />
+            <label class="text-xs font-semibold text-slate-400 uppercase font-sans">Nombre de Usuario</label>
+            <InputText :value="usuarioActual?.nombreUsuario" readonly class="w-full bg-slate-900 border-slate-700 text-white" />
           </div>
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-500 uppercase">Correo Electrónico</label>
-            <InputText :value="usuarioActual?.correo" readonly class="w-full bg-slate-50" />
+            <label class="text-xs font-semibold text-slate-400 uppercase font-sans">Correo Electrónico</label>
+            <InputText :value="usuarioActual?.correo" readonly class="w-full bg-slate-900 border-slate-700 text-white" />
           </div>
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-500 uppercase">ID de Usuario</label>
-            <InputText :value="usuarioActual?.usuarioId" readonly class="w-full bg-slate-50 font-mono text-xs" />
+            <label class="text-xs font-semibold text-slate-400 uppercase font-sans">ID de Usuario</label>
+            <InputText :value="usuarioActual?.usuarioId" readonly class="w-full bg-slate-900 border-slate-700 text-white font-mono text-xs" />
           </div>
           <div class="md:col-span-2 space-y-1">
-            <label class="text-xs font-semibold text-slate-500 uppercase">Permisos Asignados</label>
-            <div class="flex flex-wrap gap-1.5 p-3 bg-slate-50 rounded-xl border border-slate-200 min-h-16">
+            <label class="text-xs font-semibold text-slate-400 uppercase font-sans">Permisos Asignados</label>
+            <div class="flex flex-wrap gap-1.5 p-3 bg-slate-900 rounded-md border border-slate-700 min-h-16">
               <span
                 v-for="p in usuarioActual?.permisos"
                 :key="p"
-                class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-slate-200 text-slate-700"
+                class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700 text-slate-200 border border-slate-600"
               >
                 {{ p }}
               </span>
-              <span v-if="!usuarioActual?.permisos?.length" class="text-xs text-slate-400">
+              <span v-if="!usuarioActual?.permisos?.length" class="text-xs text-slate-500">
                 Ningún permiso específico listado.
               </span>
             </div>
@@ -297,17 +297,17 @@ async function confirmarVerificacionCorreo() {
           </Message>
 
           <div>
-            <label class="mb-1 block text-xs font-medium text-slate-700">Contraseña Actual</label>
+            <label class="mb-1 block text-xs font-medium text-slate-400">Contraseña Actual</label>
             <Password v-model="passActual" toggleMask class="w-full" inputClass="w-full text-sm" />
           </div>
 
           <div>
-            <label class="mb-1 block text-xs font-medium text-slate-700">Nueva Contraseña</label>
+            <label class="mb-1 block text-xs font-medium text-slate-400">Nueva Contraseña</label>
             <Password v-model="passNueva" toggleMask class="w-full" inputClass="w-full text-sm" />
           </div>
 
           <div>
-            <label class="mb-1 block text-xs font-medium text-slate-700">Confirmar Nueva Contraseña</label>
+            <label class="mb-1 block text-xs font-medium text-slate-400">Confirmar Nueva Contraseña</label>
             <Password
               v-model="passConfirmar"
               :feedback="false"
@@ -321,14 +321,14 @@ async function confirmarVerificacionCorreo() {
             label="Guardar Nueva Contraseña"
             icon="pi pi-save"
             :loading="cargandoPass"
-            class="!bg-emerald-600 hover:!bg-emerald-700 !border-none !text-sm"
+            class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none !text-sm font-semibold rounded-md shadow-lg shadow-black/20"
             @click="handleCambiarPassword"
           />
         </div>
 
         <!-- Tab 3: Verificación de Correo -->
         <div v-if="tabActiva === 'email'" class="max-w-lg space-y-4">
-          <p class="text-sm text-slate-600">
+          <p class="text-sm text-slate-400">
             Mantener tu correo verificado garantiza la seguridad de tu cuenta y la recepción de alertas críticas de inventario.
           </p>
 
@@ -347,15 +347,15 @@ async function confirmarVerificacionCorreo() {
             />
           </div>
 
-          <div class="border-t border-slate-200 pt-4 space-y-3">
-            <label class="block text-xs font-medium text-slate-700">¿Tienes un código/token de confirmación?</label>
+          <div class="border-t border-slate-700 pt-4 space-y-3">
+            <label class="block text-xs font-medium text-slate-400">¿Tienes un código/token de confirmación?</label>
             <div class="flex gap-2">
-              <InputText v-model="tokenVerifInput" placeholder="Pega el token aquí" class="flex-1 text-sm" />
+              <InputText v-model="tokenVerifInput" placeholder="Pega el token aquí" class="flex-1 text-sm bg-slate-900 border-slate-700 text-white" />
               <Button
                 label="Confirmar Token"
                 icon="pi pi-check-circle"
                 :loading="cargandoConfirmVerif"
-                class="!bg-emerald-600 !border-none !text-xs"
+                class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none !text-xs font-semibold rounded-md shadow-lg shadow-black/20"
                 @click="confirmarVerificacionCorreo"
               />
             </div>
@@ -366,8 +366,8 @@ async function confirmarVerificacionCorreo() {
         <div v-if="tabActiva === 'sesiones'" class="space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-semibold text-slate-900">Sesiones Dispositivos Activos</h3>
-              <p class="text-xs text-slate-500">Administra las sesiones abiertas en tus navegadores y dispositivos</p>
+              <h3 class="text-sm font-serif font-bold text-slate-50">Sesiones Dispositivos Activos</h3>
+              <p class="text-xs text-slate-400">Administra las sesiones abiertas en tus navegadores y dispositivos</p>
             </div>
             <Button
               label="Cerrar Todas Las Demás Sesiones"

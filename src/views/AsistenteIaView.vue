@@ -105,9 +105,9 @@ onMounted(() => {
 <template>
   <div class="h-[calc(100vh-8rem)] flex gap-6">
     <!-- Sidebar -->
-    <div class="w-1/3 max-w-sm rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col">
+    <div class="w-1/3 max-w-sm rounded-lg border border-slate-700 bg-slate-800 p-5 shadow-lg shadow-black/50 flex flex-col">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="font-semibold text-slate-700">Historial de Chat</h3>
+        <h3 class="font-serif font-bold text-slate-200">Historial de Chat</h3>
         <Button icon="pi pi-plus" size="small" @click="startNewConversation" title="Nueva Conversación" />
       </div>
       <div class="flex-1 overflow-y-auto space-y-2">
@@ -115,31 +115,31 @@ onMounted(() => {
           v-for="conv in conversations" 
           :key="conv.id" 
           @click="selectConversation(conv)"
-          class="p-3 rounded-lg border border-slate-100 cursor-pointer hover:bg-slate-50 transition-colors"
-          :class="{'bg-emerald-50 border-emerald-200': activeConversation?.id === conv.id}"
+          class="p-3 rounded-lg border border-slate-700 bg-slate-900/30 cursor-pointer hover:bg-slate-700/50 transition-colors"
+          :class="{'bg-[#c59b48]/15 border-[#c59b48]/30 text-[#c59b48]': activeConversation?.id === conv.id}"
         >
-          <p class="text-sm font-medium text-slate-800 truncate">{{ conv.titulo || 'Conversación' }}</p>
-          <p class="text-xs text-slate-500">{{ conv.fechaCreacion }}</p>
+          <p class="text-sm font-medium truncate" :class="activeConversation?.id === conv.id ? 'text-[#c59b48]' : 'text-slate-200'">{{ conv.titulo || 'Conversación' }}</p>
+          <p class="text-xs text-slate-400 mt-1">{{ conv.fechaCreacion }}</p>
         </div>
       </div>
     </div>
 
     <!-- Chat Area -->
-    <div class="flex-1 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col overflow-hidden">
-      <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+    <div class="flex-1 rounded-lg border border-slate-700 bg-slate-800 shadow-lg shadow-black/50 flex flex-col overflow-hidden">
+      <div class="p-4 border-b border-slate-700 flex justify-between items-center bg-slate-900/50">
         <div>
-          <h2 class="font-semibold text-slate-800">Asistente de IA Copilot</h2>
-          <p class="text-xs text-slate-500">Consulta métricas, pide resúmenes o previsiones</p>
+          <h2 class="font-serif font-bold text-slate-50">Asistente de IA Copilot</h2>
+          <p class="text-xs text-slate-400">Consulta métricas, pide resúmenes o previsiones</p>
         </div>
         <div class="flex gap-2">
-          <Button label="Generar Resumen Ejecutivo" size="small" outlined @click="actionSummary" />
-          <Button label="Explicar Diagnóstico de Inventario" size="small" outlined severity="info" />
+          <Button label="Generar Resumen Ejecutivo" size="small" outlined class="!border-[#c59b48] !text-[#c59b48] hover:!bg-[#c59b48]/10" @click="actionSummary" />
+          <Button label="Explicar Diagnóstico" size="small" outlined class="!border-[#c59b48] !text-[#c59b48] hover:!bg-[#c59b48]/10" />
         </div>
       </div>
 
-      <div id="chat-container" class="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50">
+      <div id="chat-container" class="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-900/40">
         <div v-if="!activeConversation" class="h-full flex flex-col items-center justify-center text-slate-400">
-          <i class="pi pi-sparkles text-4xl mb-4 text-emerald-500"></i>
+          <i class="pi pi-sparkles text-4xl mb-4 text-[#c59b48]"></i>
           <p>Selecciona o inicia una conversación para comenzar</p>
         </div>
         
@@ -151,14 +151,14 @@ onMounted(() => {
             :class="msg.rol === 'user' ? 'ml-auto justify-end' : ''"
           >
             <div 
-              class="p-4 rounded-2xl"
-              :class="msg.rol === 'user' ? 'bg-emerald-600 text-white rounded-tr-none' : 'bg-white border border-slate-200 text-slate-700 rounded-tl-none shadow-sm'"
+              class="p-4 rounded-xl"
+              :class="msg.rol === 'user' ? 'bg-[#c59b48] text-slate-950 rounded-tr-none font-semibold shadow-sm' : 'bg-slate-700 text-slate-100 rounded-tl-none shadow-sm'"
             >
               <p class="text-sm whitespace-pre-wrap">{{ msg.contenido }}</p>
             </div>
           </div>
           <div v-if="sending" class="flex max-w-[80%]">
-             <div class="p-4 rounded-2xl bg-white border border-slate-200 text-slate-500 rounded-tl-none shadow-sm flex items-center gap-2">
+             <div class="p-4 rounded-xl bg-slate-700 text-slate-400 rounded-tl-none shadow-sm flex items-center gap-2">
                 <i class="pi pi-spin pi-spinner"></i>
                 <span class="text-sm">Escribiendo...</span>
              </div>
@@ -166,17 +166,18 @@ onMounted(() => {
         </template>
       </div>
 
-      <div class="p-4 bg-white border-t border-slate-100">
+      <div class="p-4 bg-slate-800 border-t border-slate-700">
         <form @submit.prevent="sendMessage" class="flex gap-2">
           <InputText 
             v-model="newMessage" 
             placeholder="Escribe tu mensaje..." 
-            class="flex-1"
+            class="flex-1 bg-slate-900 border-slate-700 text-white"
             :disabled="!activeConversation || sending"
           />
           <Button 
             type="submit" 
             icon="pi pi-send" 
+            class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none"
             :disabled="!activeConversation || !newMessage.trim() || sending"
             :loading="sending"
           />

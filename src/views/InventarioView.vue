@@ -214,13 +214,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="p-6">
-    <div class="flex justify-between items-center mb-6">
-      <h1 class="text-2xl font-bold text-gray-900">Gestión de Inventario</h1>
-      <Button label="Ajuste Manual" icon="pi pi-plus" @click="openAdjustmentDialog" />
+  <div class="flex flex-col gap-6">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-serif font-bold tracking-wide text-slate-50 sm:text-2xl">Gestión de Inventario</h1>
+        <p class="text-sm text-slate-400 mt-1">Controla existencias, movimientos y realiza ajustes de inventario</p>
+      </div>
+      <Button label="Ajuste Manual" icon="pi pi-plus" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="openAdjustmentDialog" />
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+    <div class="rounded-lg border border-slate-700 bg-slate-800 p-5 shadow-lg shadow-black/30">
       <Tabs value="0">
         <TabList>
           <Tab value="0">Existencias</Tab>
@@ -229,20 +232,20 @@ onMounted(() => {
         <TabPanels>
           <TabPanel value="0">
             <!-- Stock Filters -->
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
-              <span class="p-input-icon-left">
+            <div class="flex flex-wrap items-center gap-4 mb-4">
+              <span class="p-input-icon-left flex-1 min-w-[200px]">
                 <i class="pi pi-search" />
                 <InputText v-model="stockFilters.search" placeholder="Buscar producto..." class="w-full" @keyup.enter="loadStocks" />
               </span>
-              <Dropdown v-model="stockFilters.almacenId" :options="warehouses" optionLabel="nombre" optionValue="id" placeholder="Almacén" class="w-full" showClear @change="loadStocks" />
-              <Dropdown v-model="stockFilters.categoriaProductoId" :options="categories" optionLabel="nombre" optionValue="id" placeholder="Categoría" class="w-full" showClear @change="loadStocks" />
+              <Dropdown v-model="stockFilters.almacenId" :options="warehouses" optionLabel="nombre" optionValue="id" placeholder="Almacén" class="w-full md:w-52" showClear @change="loadStocks" />
+              <Dropdown v-model="stockFilters.categoriaProductoId" :options="categories" optionLabel="nombre" optionValue="id" placeholder="Categoría" class="w-full md:w-52" showClear @change="loadStocks" />
               <div class="flex items-center gap-2">
                 <Checkbox v-model="stockFilters.soloConStock" inputId="soloConStock" :binary="true" @change="loadStocks" />
-                <label for="soloConStock">Solo con stock</label>
+                <label for="soloConStock" class="text-sm text-slate-300 font-medium">Solo con stock</label>
               </div>
               <div class="flex items-center gap-2">
                 <Checkbox v-model="stockFilters.bajoMinimo" inputId="bajoMinimo" :binary="true" @change="loadStocks" />
-                <label for="bajoMinimo">Bajo mínimo</label>
+                <label for="bajoMinimo" class="text-sm text-slate-300 font-medium">Bajo mínimo</label>
               </div>
             </div>
 
@@ -265,14 +268,14 @@ onMounted(() => {
           </TabPanel>
           <TabPanel value="1">
             <!-- Movement Filters -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-              <span class="p-input-icon-left">
+            <div class="flex flex-wrap items-center gap-4 mb-4">
+              <span class="p-input-icon-left flex-1 min-w-[200px]">
                 <i class="pi pi-search" />
                 <InputText v-model="movementFilters.search" placeholder="Buscar..." class="w-full" @keyup.enter="loadMovements" />
               </span>
-              <Dropdown v-model="movementFilters.almacenId" :options="warehouses" optionLabel="nombre" optionValue="id" placeholder="Almacén" class="w-full" showClear @change="loadMovements" />
-              <Calendar v-model="movementFilters.desdeUtc" placeholder="Desde" class="w-full" showIcon @date-select="loadMovements" />
-              <Calendar v-model="movementFilters.hastaUtc" placeholder="Hasta" class="w-full" showIcon @date-select="loadMovements" />
+              <Dropdown v-model="movementFilters.almacenId" :options="warehouses" optionLabel="nombre" optionValue="id" placeholder="Almacén" class="w-full md:w-56" showClear @change="loadMovements" />
+              <Calendar v-model="movementFilters.desdeUtc" placeholder="Desde" class="w-full md:w-44" showIcon @date-select="loadMovements" />
+              <Calendar v-model="movementFilters.hastaUtc" placeholder="Hasta" class="w-full md:w-44" showIcon @date-select="loadMovements" />
             </div>
 
             <!-- Movements Table -->

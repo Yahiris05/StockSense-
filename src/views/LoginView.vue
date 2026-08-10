@@ -85,26 +85,24 @@ async function confirmarContexto() {
 <template>
   <div class="flex min-h-screen items-center justify-center bg-slate-950 p-4 sm:p-6 lg:p-8">
     <div class="pointer-events-none fixed inset-0 flex items-center justify-center overflow-hidden">
-      <div class="h-[500px] w-[500px] rounded-full bg-emerald-500/10 blur-[120px]" />
-      <div class="h-[400px] w-[400px] rounded-full bg-teal-500/10 blur-[100px]" />
+      <div class="h-[500px] w-[500px] rounded-full bg-[#c59b48]/3 blur-[120px]" />
+      <div class="h-[400px] w-[400px] rounded-full bg-[#c59b48]/1 blur-[100px]" />
     </div>
 
     <div class="relative z-10 w-full max-w-md space-y-6">
       <div class="text-center">
-        <div
-          class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 shadow-xl shadow-emerald-500/30"
-        >
-          <i class="pi pi-box text-2xl text-white" />
+        <div class="mx-auto flex justify-center mb-2">
+          <img src="/image.png" alt="StockSense Logo" class="h-28 w-auto object-contain rounded-lg" />
         </div>
-        <h1 class="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">StockSense</h1>
-        <p class="mt-1.5 text-sm text-slate-400">
+        <h1 class="mt-2 text-2xl font-serif font-bold tracking-tight text-white sm:text-3xl">StockSense</h1>
+        <p class="mt-1 text-sm text-slate-400">
           Plataforma SaaS de Análisis Predictivo de Inventarios
         </p>
       </div>
 
-      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-        <h2 class="text-lg font-semibold text-white">Iniciar Sesión</h2>
-        <p class="mt-1 text-xs text-slate-400">Ingresa tus credenciales de acceso al sistema</p>
+      <div class="rounded-lg border border-slate-800 bg-slate-900/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8 shadow-black/80">
+        <h2 class="text-lg font-serif font-bold text-white">Iniciar Sesión</h2>
+        <p class="mt-1 text-xs text-slate-400 font-sans">Ingresa tus credenciales de acceso al sistema</p>
 
         <form class="mt-6 space-y-4" @submit.prevent="handleLogin">
           <Message v-if="errorMsg" severity="error" :closable="false" class="text-xs">
@@ -112,7 +110,7 @@ async function confirmarContexto() {
           </Message>
 
           <div>
-            <label class="mb-1.5 block text-xs font-medium text-slate-300">Usuario o Correo</label>
+            <label class="mb-1.5 block text-xs font-semibold text-slate-300 font-sans">Usuario o Correo</label>
             <div class="p-inputgroup">
               <span class="p-inputgroup-addon bg-slate-800 border-slate-700 text-slate-400">
                 <i class="pi pi-user text-sm" />
@@ -120,7 +118,7 @@ async function confirmarContexto() {
               <InputText
                 v-model="usuarioOCorreo"
                 placeholder="ej. admin@stocksense.com o admin"
-                class="w-full bg-slate-950 text-sm text-white placeholder-slate-500 border-slate-700 focus:border-emerald-500"
+                class="w-full bg-slate-950 text-sm text-white placeholder-slate-500 border-slate-700 focus:border-[#c59b48]"
                 required
               />
             </div>
@@ -128,10 +126,10 @@ async function confirmarContexto() {
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-medium text-slate-300">Contraseña</label>
+              <label class="text-xs font-semibold text-slate-300 font-sans">Contraseña</label>
               <RouterLink
                 to="/forgot-password"
-                class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                class="text-xs font-medium text-[#c59b48] hover:text-[#d1a660] transition-colors font-sans"
               >
                 ¿Olvidaste tu contraseña?
               </RouterLink>
@@ -146,7 +144,7 @@ async function confirmarContexto() {
                 :feedback="false"
                 toggleMask
                 class="w-full"
-                inputClass="w-full bg-slate-950 text-sm text-white border-slate-700 focus:border-emerald-500"
+                inputClass="w-full bg-slate-950 text-sm text-white border-slate-700 focus:border-[#c59b48]"
                 required
               />
             </div>
@@ -157,12 +155,12 @@ async function confirmarContexto() {
             :loading="cargando"
             label="Ingresar al Sistema"
             icon="pi pi-sign-in"
-            class="w-full !bg-emerald-500 hover:!bg-emerald-600 !border-none !py-3 !text-sm !font-semibold !rounded-xl !shadow-lg !shadow-emerald-500/20"
+            class="w-full !bg-[#c59b48] hover:!bg-[#b5853c] !text-slate-950 !border-none !py-3 !text-sm !font-semibold !rounded-md !shadow-lg !shadow-black/20"
           />
         </form>
       </div>
 
-      <p class="text-center text-xs text-slate-500">
+      <p class="text-center text-xs text-slate-500 font-sans">
         StockSense v1.0 &bull; Proyecto Integrador II &bull; Grupo #6
       </p>
     </div>
@@ -184,32 +182,32 @@ async function confirmarContexto() {
           <!-- Opcion Plataforma -->
           <div
             v-if="contextos?.accesoPlataforma"
-            class="p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between"
+            class="p-3.5 rounded-md border cursor-pointer transition-all flex items-center justify-between"
             :class="
               tipoContextoSeleccionado === 'plataforma'
-                ? 'border-emerald-500 bg-emerald-500/10 text-white'
+                ? 'border-[#c59b48] bg-[#c59b48]/10 text-white'
                 : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 text-slate-300'
             "
             @click="tipoContextoSeleccionado = 'plataforma'"
           >
             <div class="flex items-center gap-3">
-              <i class="pi pi-shield text-emerald-400 text-lg" />
+              <i class="pi pi-shield text-[#c59b48] text-lg" />
               <div>
                 <p class="text-sm font-semibold">Modo Administración Plataforma</p>
                 <p class="text-xs text-slate-400">Acceso global a empresas y usuarios</p>
               </div>
             </div>
-            <i v-if="tipoContextoSeleccionado === 'plataforma'" class="pi pi-check-circle text-emerald-400 text-lg" />
+            <i v-if="tipoContextoSeleccionado === 'plataforma'" class="pi pi-check-circle text-[#c59b48] text-lg" />
           </div>
 
           <!-- Opciones Empresas -->
           <div
             v-for="emp in contextos?.empresas"
             :key="emp.empresaId"
-            class="p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between"
+            class="p-3.5 rounded-md border cursor-pointer transition-all flex items-center justify-between"
             :class="
               tipoContextoSeleccionado === 'empresa' && empresaIdSeleccionada === emp.empresaId
-                ? 'border-teal-500 bg-teal-500/10 text-white'
+                ? 'border-[#c59b48] bg-[#c59b48]/10 text-white'
                 : 'border-slate-800 bg-slate-950/50 hover:border-slate-700 text-slate-300'
             "
             @click="
@@ -218,7 +216,7 @@ async function confirmarContexto() {
             "
           >
             <div class="flex items-center gap-3">
-              <i class="pi pi-building text-teal-400 text-lg" />
+              <i class="pi pi-building text-[#c59b48] text-lg" />
               <div>
                 <p class="text-sm font-semibold">{{ emp.nombreComercial }}</p>
                 <p class="text-xs text-slate-400">Contexto de Empresa Operativa</p>
@@ -226,7 +224,7 @@ async function confirmarContexto() {
             </div>
             <i
               v-if="tipoContextoSeleccionado === 'empresa' && empresaIdSeleccionada === emp.empresaId"
-              class="pi pi-check-circle text-teal-400 text-lg"
+              class="pi pi-check-circle text-[#c59b48] text-lg"
             />
           </div>
         </div>
@@ -237,7 +235,7 @@ async function confirmarContexto() {
           label="Continuar"
           icon="pi pi-check"
           :loading="cargando"
-          class="!bg-emerald-500 hover:!bg-emerald-600 !border-none"
+          class="!bg-[#c59b48] hover:!bg-[#b5853c] !text-slate-950 !border-none !rounded-md"
           @click="confirmarContexto"
         />
       </template>

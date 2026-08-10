@@ -136,7 +136,7 @@ const toggleStatus = async (data: CompanySupplierListItemDto) => {
         <h1 class="text-2xl font-bold text-slate-900">Proveedores</h1>
         <p class="text-xs text-slate-500">Administra el listado de proveedores</p>
       </div>
-      <Button label="Nuevo Proveedor" icon="pi pi-plus" class="!bg-emerald-600 hover:!bg-emerald-700 !border-none" @click="openNew" />
+      <Button label="Nuevo Proveedor" icon="pi pi-plus" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="openNew" />
     </div>
 
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -230,7 +230,7 @@ const toggleStatus = async (data: CompanySupplierListItemDto) => {
       </div>
       <template #footer>
         <Button label="Cancelar" severity="secondary" text @click="dialogVisible = false" />
-        <Button :label="isEdit ? 'Guardar' : 'Crear'" :loading="dialogLoading" class="!bg-emerald-600 !border-none" @click="save" />
+        <Button :label="isEdit ? 'Guardar' : 'Crear'" :loading="dialogLoading" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="save" />
       </template>
     </Dialog>
   </div>

@@ -1,15 +1,15 @@
 <template>
-  <div class="flex flex-col gap-6 p-6">
+  <div class="flex flex-col gap-6">
     <div class="flex justify-between items-center">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Roles y Permisos de Empresa</h1>
-        <p class="text-gray-500 mt-1">Configura los niveles de acceso para tu equipo</p>
+        <h1 class="text-xl font-serif font-bold text-slate-50 sm:text-2xl tracking-wide">Roles y Permisos de Empresa</h1>
+        <p class="text-sm text-slate-400 mt-1">Configura los niveles de acceso para tu equipo</p>
       </div>
-      <Button label="Crear Rol" icon="pi pi-plus" @click="openDialog" />
+      <Button label="Crear Rol" icon="pi pi-plus" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="openDialog" />
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="rounded-lg border border-slate-700 bg-slate-800 shadow-lg shadow-black/30 overflow-hidden">
       <DataTable
         :value="roles"
         :loading="loading"
@@ -21,7 +21,7 @@
       >
         <Column field="codigo" header="Código" sortable>
           <template #body="{ data }">
-            <span class="font-mono text-sm px-2 py-1 bg-gray-100 rounded text-gray-700">{{ data.codigo }}</span>
+            <span class="font-mono text-xs px-2.5 py-1 bg-slate-900 border border-slate-750 rounded text-slate-100 font-semibold tracking-wider">{{ data.codigo }}</span>
           </template>
         </Column>
 
@@ -91,7 +91,7 @@
       </div>
       <template #footer>
         <Button label="Cancelar" icon="pi pi-times" text @click="hideDialog" />
-        <Button label="Guardar" icon="pi pi-check" @click="saveRole" :loading="saving" />
+        <Button label="Guardar" icon="pi pi-check" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="saveRole" :loading="saving" />
       </template>
     </Dialog>
 
@@ -101,14 +101,14 @@
         <p class="mb-4">Configurando permisos para el rol: <strong>{{ selectedRole.nombre }}</strong></p>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div v-for="(permisos, modulo) in groupedPermissions" :key="modulo" class="border border-gray-200 rounded-lg p-4 bg-gray-50">
-            <h3 class="font-bold text-gray-800 mb-3 border-b pb-2 capitalize">{{ modulo }}</h3>
+          <div v-for="(permisos, modulo) in groupedPermissions" :key="modulo" class="border border-slate-750 rounded-lg p-4 bg-slate-900/50">
+            <h3 class="font-bold text-slate-100 mb-3 border-b border-slate-700 pb-2 capitalize font-serif">{{ modulo }}</h3>
             <div class="flex flex-col gap-2">
               <div v-for="permiso in permisos" :key="permiso.id" class="flex items-start gap-2">
                 <Checkbox v-model="selectedPermissions" :inputId="permiso.id" :value="permiso.id" />
                 <div>
-                  <label :for="permiso.id" class="text-sm font-medium text-gray-700 cursor-pointer">{{ permiso.nombre }}</label>
-                  <p class="text-xs text-gray-500">{{ permiso.descripcion }}</p>
+                  <label :for="permiso.id" class="text-sm font-medium text-slate-200 cursor-pointer">{{ permiso.nombre }}</label>
+                  <p class="text-xs text-slate-400">{{ permiso.descripcion }}</p>
                 </div>
               </div>
             </div>
@@ -117,7 +117,7 @@
       </div>
       <template #footer>
         <Button label="Cancelar" icon="pi pi-times" text @click="displayPermissionsDialog = false" />
-        <Button label="Guardar Permisos" icon="pi pi-check" @click="savePermissions" :loading="saving" />
+        <Button label="Guardar Permisos" icon="pi pi-check" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="savePermissions" :loading="saving" />
       </template>
     </Dialog>
   </div>

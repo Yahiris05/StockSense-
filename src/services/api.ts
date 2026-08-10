@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { mockAdapter } from './mockAdapter'
 
 // URL base de la API REST (configurable mediante variable de entorno o fallback local)
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'
@@ -10,6 +11,11 @@ export const apiClient = axios.create({
   },
   withCredentials: true, // Para soporte de cookies HttpOnly
 })
+
+// Si está activo el simulador local, inyectamos el adaptador mock
+if (import.meta.env.VITE_USE_MOCK === 'true') {
+  apiClient.defaults.adapter = mockAdapter as any
+}
 
 // Interceptor para inyectar el Bearer Access Token en cada solicitud
 apiClient.interceptors.request.use(

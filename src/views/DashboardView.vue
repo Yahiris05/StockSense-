@@ -24,10 +24,10 @@ const forecastMetrics = ref<any>({})
 const chartData = ref<any>({})
 const chartOptions = ref<any>({
   maintainAspectRatio: false,
-  plugins: { legend: { labels: { color: '#475569', usePointStyle: true } } },
+  plugins: { legend: { labels: { color: '#94a3b8', usePointStyle: true, font: { family: 'Inter', size: 11 } } } },
   scales: {
-    x: { ticks: { color: '#64748b' }, grid: { display: false } },
-    y: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' }, beginAtZero: true },
+    x: { ticks: { color: '#64748b', font: { family: 'Inter', size: 10 } }, grid: { display: false } },
+    y: { ticks: { color: '#64748b', font: { family: 'Inter', size: 10 } }, grid: { color: 'rgba(51, 65, 85, 0.25)', drawTicks: false }, border: { dash: [4, 4] } },
   },
 })
 
@@ -66,14 +66,22 @@ const loadDashboard = async () => {
         {
           label: 'Ventas',
           data: salesData,
-          borderColor: '#10b981',
-          tension: 0.4
+          borderColor: '#c59b48',
+          borderWidth: 2,
+          pointRadius: 2,
+          pointBackgroundColor: '#c59b48',
+          pointHoverRadius: 5,
+          tension: 0.45
         },
         {
           label: 'Compras',
           data: purchasesData,
-          borderColor: '#3b82f6',
-          tension: 0.4
+          borderColor: '#64748b',
+          borderWidth: 2,
+          pointRadius: 2,
+          pointBackgroundColor: '#64748b',
+          pointHoverRadius: 5,
+          tension: 0.45
         }
       ]
     }
@@ -111,8 +119,8 @@ onMounted(() => {
   <div class="space-y-6">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
       <div>
-        <h1 class="text-xl font-bold text-slate-800 sm:text-2xl">Dashboard General</h1>
-        <p class="mt-1 text-sm text-slate-500">Resumen de métricas clave y rendimiento</p>
+        <h1 class="text-xl font-serif font-bold tracking-wide text-slate-50 sm:text-2xl">Dashboard General</h1>
+        <p class="mt-1 text-sm text-slate-400">Resumen de métricas clave y rendimiento en tiempo real</p>
       </div>
       
       <div class="flex flex-wrap items-center gap-2">
@@ -132,43 +140,43 @@ onMounted(() => {
         titulo="Ventas Totales"
         :valor="formatearMoneda(summary?.ventasTotales || 0)"
         icono="pi-dollar"
-        color-icono="bg-emerald-100 text-emerald-600"
+        color-icono="text-emerald-500"
       />
       <StatCard
         titulo="Compras Totales"
         :valor="formatearMoneda(summary?.comprasTotales || 0)"
         icono="pi-shopping-cart"
-        color-icono="bg-blue-100 text-blue-600"
+        color-icono="text-gold-500"
       />
       <StatCard
         titulo="Productos Activos"
         :valor="formatearNumero(inventoryMetrics?.productosActivos || 0)"
         icono="pi-box"
-        color-icono="bg-violet-100 text-violet-600"
+        color-icono="text-gold-500"
       />
       <StatCard
         titulo="Valor Inventario"
         :valor="formatearMoneda(inventoryMetrics?.valorTotal || 0)"
         icono="pi-wallet"
-        color-icono="bg-indigo-100 text-indigo-600"
+        color-icono="text-gold-500"
       />
       <StatCard
         titulo="Recomendaciones Críticas"
         :valor="formatearNumero(forecastMetrics?.recomendacionesCriticas || 0)"
         icono="pi-bolt"
-        color-icono="bg-amber-100 text-amber-600"
+        color-icono="text-amber-500"
       />
       <StatCard
         titulo="Stock Bajo"
         :valor="formatearNumero(inventoryMetrics?.stockBajo || 0)"
         icono="pi-exclamation-triangle"
-        color-icono="bg-red-100 text-red-600"
+        color-icono="text-red-500"
       />
     </div>
 
     <!-- Chart -->
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 class="mb-4 text-sm font-semibold text-slate-700">Tendencias de Ventas vs Compras</h3>
+    <div class="rounded-lg border border-slate-700 bg-slate-800 p-5 shadow-lg shadow-black/30">
+      <h3 class="mb-4 text-sm font-serif font-bold text-slate-200">Tendencias de Ventas vs Compras</h3>
       <div class="h-72">
         <Chart type="line" :data="chartData" :options="chartOptions" class="h-full" />
       </div>
@@ -176,8 +184,8 @@ onMounted(() => {
 
     <!-- Tables -->
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 class="mb-4 text-sm font-semibold text-slate-700">Productos Más Vendidos</h3>
+      <div class="rounded-lg border border-slate-700 bg-slate-800 p-5 shadow-lg shadow-black/30">
+        <h3 class="mb-4 text-sm font-serif font-bold text-slate-200">Productos Más Vendidos</h3>
         <DataTable :value="salesMetrics?.topProductos || []" size="small" :loading="loading" emptyMessage="No hay datos disponibles.">
           <Column field="nombre" header="Producto"></Column>
           <Column field="cantidad" header="Cantidad" style="width: 25%"></Column>
@@ -189,8 +197,8 @@ onMounted(() => {
         </DataTable>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 class="mb-4 text-sm font-semibold text-slate-700">Principales Proveedores</h3>
+      <div class="rounded-lg border border-slate-700 bg-slate-800 p-5 shadow-lg shadow-black/30">
+        <h3 class="mb-4 text-sm font-serif font-bold text-slate-200">Principales Proveedores</h3>
         <DataTable :value="purchasesMetrics?.topProveedores || []" size="small" :loading="loading" emptyMessage="No hay datos disponibles.">
           <Column field="nombre" header="Proveedor"></Column>
           <Column field="ordenes" header="Órdenes" style="width: 25%"></Column>

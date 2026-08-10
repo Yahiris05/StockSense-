@@ -251,22 +251,25 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="p-6">
-    <div class="flex justify-between items-center mb-6">
-      <h1 class="text-2xl font-bold text-gray-900">Compras</h1>
-      <Button label="Nueva Compra" icon="pi pi-plus" @click="openCreateDialog" />
+  <div class="flex flex-col gap-6">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-serif font-bold tracking-wide text-slate-50 sm:text-2xl">Compras</h1>
+        <p class="text-sm text-slate-400 mt-1">Registra y administra las compras a proveedores</p>
+      </div>
+      <Button label="Nueva Compra" icon="pi pi-plus" class="!bg-[#c59b48] hover:!bg-[#b0893f] !text-slate-950 !border-none font-semibold rounded-md shadow-lg shadow-black/20" @click="openCreateDialog" />
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
-        <span class="p-input-icon-left">
+    <div class="rounded-lg border border-slate-700 bg-slate-800 p-5 shadow-lg shadow-black/30">
+      <div class="flex flex-wrap items-center gap-4 mb-4">
+        <span class="p-input-icon-left flex-1 min-w-[200px]">
           <i class="pi pi-search" />
           <InputText v-model="filters.search" placeholder="Buscar..." class="w-full" @keyup.enter="loadPurchases" />
         </span>
-        <Dropdown v-model="filters.estado" :options="statuses" optionLabel="label" optionValue="value" placeholder="Estado" class="w-full" showClear @change="loadPurchases" />
-        <Dropdown v-model="filters.proveedorId" :options="suppliers" optionLabel="nombre" optionValue="id" placeholder="Proveedor" class="w-full" showClear @change="loadPurchases" />
-        <Calendar v-model="filters.fechaDesdeUtc" placeholder="Desde" class="w-full" showIcon @date-select="loadPurchases" />
-        <Calendar v-model="filters.fechaHastaUtc" placeholder="Hasta" class="w-full" showIcon @date-select="loadPurchases" />
+        <Dropdown v-model="filters.estado" :options="statuses" optionLabel="label" optionValue="value" placeholder="Estado" class="w-full md:w-48" showClear @change="loadPurchases" />
+        <Dropdown v-model="filters.proveedorId" :options="suppliers" optionLabel="nombre" optionValue="id" placeholder="Proveedor" class="w-full md:w-56" showClear @change="loadPurchases" />
+        <Calendar v-model="filters.fechaDesdeUtc" placeholder="Desde" class="w-full md:w-44" showIcon @date-select="loadPurchases" />
+        <Calendar v-model="filters.fechaHastaUtc" placeholder="Hasta" class="w-full md:w-44" showIcon @date-select="loadPurchases" />
       </div>
 
       <DataTable :value="purchases" :loading="loading" lazy :totalRecords="totalRecords" :paginator="true" :rows="10" @page="onPage" stripedRows responsiveLayout="scroll">
